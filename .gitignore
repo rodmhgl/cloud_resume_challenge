@@ -1,0 +1,37 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.txt
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+backend.hcl
+.terraformrc
+terraform.rc
+# Keep provider lock files: they pin provider checksums.
+!.terraform.lock.hcl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Azure Functions
+api/local.settings.json
+.python_packages/
+__azurite_db_*__.json
+__blobstorage__/
+__queuestorage__/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
