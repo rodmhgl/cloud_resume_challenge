@@ -35,3 +35,4 @@ __queuestorage__/
 .vscode/
 .idea/
 .DS_Store
+docs/original-spec.txt
