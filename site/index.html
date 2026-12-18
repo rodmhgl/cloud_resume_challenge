@@ -7,6 +7,10 @@
   <title>Rod Stewart — Cloud Platform Engineer &amp; Architect</title>
   <meta name="description"
     content="Resume of Rod Stewart, CNCF Kubestronaut: cloud platform engineer and architect for regulated industries. Kubernetes, Azure, GCP, Terraform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/config.js" defer></script>
   <script src="js/counter.js" defer></script>
@@ -15,30 +19,56 @@
 <body>
   <main class="resume">
     <header class="masthead">
-      <h1>Rod Stewart, <span class="credential">CNCF Kubestronaut</span></h1>
+      <div class="intro">
+        <p class="eyebrow">Résumé · CNCF Kubestronaut</p>
+        <h1>Rod Stewart</h1>
+        <p class="headline">Cloud platform engineer and architect for regulated industries. Kubernetes, Azure, GCP.
+        </p>
+      </div>
       <ul class="contact">
         <li>Houston, TX (Remote)</li>
         <li><a href="mailto:rodstewart@gmail.com">rodstewart@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/therealrodstewart">linkedin.com/in/therealrodstewart</a></li>
         <li><a href="https://github.com/rodmhgl">github.com/rodmhgl</a></li>
       </ul>
-      <p class="headline">Cloud Platform Engineer &amp; Architect · Regulated Industries · Kubernetes · Azure · GCP</p>
     </header>
 
-    <section id="summary">
-      <h2>Summary</h2>
-      <p>Hands-on cloud platform engineer and architect with 25+ years in enterprise IT, including 18 years
+    <dl class="figures">
+      <div class="figure">
+        <dt>22</dt>
+        <dd>AKS and GKE clusters, production in two regions</dd>
+      </div>
+      <div class="figure">
+        <dt>50</dt>
+        <dd>microservices delivered through Argo CD GitOps</dd>
+      </div>
+      <div class="figure">
+        <dt>0</dt>
+        <dd>cloud-platform findings across SOC 2 and OCC/FDIC exams</dd>
+      </div>
+      <div class="figure">
+        <dt><span aria-hidden="true">10d→2h</span><span class="visually-hidden">10 days to 2 hours</span></dt>
+        <dd>to stand up a new environment with Terraform frameworks</dd>
+      </div>
+    </dl>
+
+    <section id="summary" class="section">
+      <h2 class="section-label"><span class="num">01</span> Summary</h2>
+      <div class="section-body">
+      <p class="lead">Hands-on cloud platform engineer and architect with 25+ years in enterprise IT, including 18 years
         embedded with enterprise clients as an Avanade consultant and 4.5 years building, running, and
-        decommissioning the Azure and GCP platforms of Jenius Bank, an FDIC-insured digital bank in SMBC Group. Took
-        that platform from greenfield architecture to production and through SOC 2 and OCC/FDIC examinations with
+        decommissioning the Azure and GCP platforms of Jenius Bank, an FDIC-insured digital bank in SMBC Group.</p>
+      <p>Took that platform from greenfield architecture to production and through SOC 2 and OCC/FDIC examinations with
         zero cloud-platform findings (22 AKS and GKE clusters, 50 microservices, Terraform and Argo CD GitOps), and
         was hired by the bank directly off the consulting engagement. CNCF Kubestronaut and Google Cloud Generative
         AI Leader with 20+ active certifications, targeting a remote forward-deployed engineering role with
         enterprises in regulated industries, including financial services, energy, telecom, and healthcare.</p>
+      </div>
     </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
+    <section id="experience" class="section">
+      <h2 class="section-label"><span class="num">02</span> Experience</h2>
+      <div class="section-body">
 
       <article class="employer">
         <h3><span class="org">Jenius Bank</span> <span class="dates">March 2022 – October 2026</span></h3>
@@ -120,19 +150,23 @@
         <p class="blurb">Additional clients (2006–2018): JPMorgan Chase, ConocoPhillips, Cadbury Schweppes, MD
           Anderson Cancer Center, Embarq, Hess.</p>
       </article>
+      </div>
     </section>
 
-    <section id="earlier-career">
-      <h2>Earlier Career</h2>
+    <section id="earlier-career" class="section">
+      <h2 class="section-label"><span class="num">03</span> Earlier Career</h2>
+      <div class="section-body">
       <ul class="plain">
         <li><strong>Jonesboro Police Department</strong>, Jonesboro, LA — Communications Supervisor (Sergeant)
           <span class="dates">1999 – 2005</span></li>
         <li><strong>The Print Shop</strong> — PC Technician <span class="dates">1997 – 2000</span></li>
       </ul>
+      </div>
     </section>
 
-    <section id="skills">
-      <h2>Technical Skills</h2>
+    <section id="skills" class="section">
+      <h2 class="section-label"><span class="num">04</span> Technical Skills</h2>
+      <div class="section-body">
       <dl class="pairs">
         <dt>Cloud Infrastructure &amp; SRE</dt>
         <dd>Microsoft Azure (Enterprise-Scale landing zones, Cloud Adoption Framework, Well-Architected Framework),
@@ -157,27 +191,39 @@
         <dt>Systems &amp; Languages</dt>
         <dd>Linux, Windows Server, Bash, PowerShell, Python</dd>
       </dl>
+      </div>
     </section>
 
-    <section id="certifications">
-      <h2>Certifications</h2>
+    <section id="certifications" class="section">
+      <h2 class="section-label"><span class="num">05</span> Certifications</h2>
+      <div class="section-body">
+      <div class="cert-cards">
+        <div class="cert-card cert-card--primary">
+          <p class="cert-issuer">CNCF Kubestronaut · 2026</p>
+          <p class="cert-names mono">CKA · CKAD · CKS · KCNA · KCSA</p>
+        </div>
+        <div class="cert-card">
+          <p class="cert-issuer">Google Cloud</p>
+          <p class="cert-names">Generative AI Leader</p>
+        </div>
+      </div>
       <dl class="pairs">
-        <dt>CNCF Kubestronaut (2026)</dt>
-        <dd>CKA, CKAD, CKS, KCNA, KCSA</dd>
-        <dt>Google Cloud</dt>
-        <dd>Generative AI Leader</dd>
         <dt>Linux Foundation / CNCF</dt>
         <dd>LFCS; Istio (ICA), Cilium (CCA), Kyverno (KCA), Argo (CAPA), GitOps (CGOA), Platform Engineering (CNPA),
           Backstage (CBA), Prometheus (PCA), OpenTelemetry (OTCA)</dd>
         <dt>GitHub</dt>
         <dd>Advanced Security, Actions, Administration, Foundations</dd>
+        <dt>Previously held</dt>
+        <dd>Microsoft Certified Azure Solutions Architect Expert (2019–2023), DevOps Engineer Expert (2020–2024),
+          HashiCorp Certified Terraform Associate (003)</dd>
       </dl>
-      <p class="blurb">Previously held: Microsoft Certified Azure Solutions Architect Expert (2019–2023), DevOps
-        Engineer Expert (2020–2024), HashiCorp Certified Terraform Associate (003)</p>
+      </div>
     </section>
 
     <footer class="site-footer">
-      <p>Visitors: <span id="visitor-count">—</span></p>
+      <p>Visitors <span id="visitor-count" class="count">—</span></p>
+      <p>Built for the <a href="https://cloudresumechallenge.dev/">Cloud Resume Challenge</a> · <a
+          href="https://github.com/rodmhgl/cloud_resume_challenge">source on GitHub</a></p>
     </footer>
   </main>
 </body>
