@@ -36,3 +36,4 @@ __queuestorage__/
 .idea/
 .DS_Store
 docs/original-spec.txt
+infra/bootstrap/gh_setup.sh
