@@ -67,7 +67,7 @@ The full spec is in [docs/spec.md](docs/spec.md), and the reasons behind the mai
 
 ### Design notes
 
-- No secrets anywhere: CI signs in with OIDC, and the state account accepts Entra ID only.
+- No Azure secrets anywhere: CI signs in with OIDC, and the state account accepts Entra ID only. Cloudflare has no OIDC federation, so its two narrowly scoped API tokens (one for Terraform, one that can only purge the cache) are the project's only long-lived secrets, kept in GitHub Secrets.
 - Least privilege:
   - No identity has access at the subscription level. The infra identity has roles on the app resource group, plus blob access on the `tfstate` container. The site identity has a role on the site's storage account only.
   - The infra identity can hand out only three specific data-plane roles.
@@ -167,7 +167,7 @@ From now on, run `terraform init -backend-config=backend.hcl` after a fresh clon
 
 ### 5. Configure the GitHub repository
 
-The `github_setup_commands` output holds the `gh variable set` commands for the nine repository variables the workflows use (`AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_INFRA_CLIENT_ID`, `AZURE_SITE_CLIENT_ID`, `APP_RESOURCE_GROUP`, `AZURE_LOCATION`, `TFSTATE_RESOURCE_GROUP`, `TFSTATE_STORAGE_ACCOUNT`, `SITE_DEPLOYER_PRINCIPAL_ID`). None are secrets, so they're plain variables. Run them from inside the repository:
+The `github_setup_commands` output holds the `gh variable set` commands for the nine repository variables that come from bootstrap (`AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_INFRA_CLIENT_ID`, `AZURE_SITE_CLIENT_ID`, `APP_RESOURCE_GROUP`, `AZURE_LOCATION`, `TFSTATE_RESOURCE_GROUP`, `TFSTATE_STORAGE_ACCOUNT`, `SITE_DEPLOYER_PRINCIPAL_ID`). None are secrets, so they're plain variables. Run them from inside the repository:
 
 ```bash
 terraform output -raw github_setup_commands | bash
@@ -184,6 +184,21 @@ gh api -X PUT "repos/{owner}/{repo}/environments/site-prod"
 ### 6. Hand off to the main config
 
 The main config reads its state from the storage account above, and needs `site_deployer_principal_id` (the `SITE_DEPLOYER_PRINCIPAL_ID` variable) to grant the site identity write access to the site's storage account.
+
+### 7. Configure the site deploy
+
+Once the main config has created the site's storage account, add the three settings that `.github/workflows/deploy-site.yml` needs and bootstrap can't supply. Run these from inside the repository:
+
+```bash
+gh variable set SITE_STORAGE_ACCOUNT --body "<storage account name>"   # st<prefix>web<suffix>, in rg-<prefix>-prod
+gh variable set CLOUDFLARE_ZONE_ID --body "<zone id>"
+gh secret set CLOUDFLARE_PURGE_TOKEN                                   # prompts for the value
+```
+
+- `CLOUDFLARE_ZONE_ID` must be the same value as `cloudflare_zone_id` in the main config. The dashboard shows the account ID right beside it; using that one makes the purge fail with a 401.
+- `CLOUDFLARE_PURGE_TOKEN` is a Cloudflare API token with only **Zone → Cache Purge → Purge**, limited to this zone. Save the raw token, without a `Bearer ` prefix.
+
+Then push a change to `site/`, or start a deploy by hand with `gh workflow run deploy-site.yml`.
 
 ### Changing or removing bootstrap
 
