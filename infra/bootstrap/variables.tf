@@ -22,13 +22,23 @@ variable "prefix" {
 }
 
 variable "github_repository" {
-  description = "GitHub repository in owner/name form; the subject of the OIDC trust."
+  description = "GitHub repository in owner/name form; part of the OIDC subject."
   type        = string
 
   validation {
     condition     = can(regex("^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$", var.github_repository))
     error_message = "github_repository must look like owner/name."
   }
+}
+
+variable "github_owner_id" {
+  description = "Numeric GitHub owner ID, part of the immutable OIDC subject."
+  type        = number
+}
+
+variable "github_repository_id" {
+  description = "Numeric GitHub repository ID, part of the immutable OIDC subject."
+  type        = number
 }
 
 variable "infra_environment" {

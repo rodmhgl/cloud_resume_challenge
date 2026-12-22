@@ -46,7 +46,7 @@ The full spec is in [docs/spec.md](docs/spec.md), and the reasons behind the mai
 #### CI identity for infrastructure and the API (`gha-<prefix>-infra`)
 
 - An Entra app registration and its service principal, both owned by you.
-- Three federated credentials, one for each kind of GitHub token it accepts:
+- Three federated credentials, one for each kind of GitHub token it accepts. `<repo>` is GitHub's immutable form, `<owner>@<owner-id>/<name>@<repo-id>`:
   - pull requests (`repo:<repo>:pull_request`), for PR plans
   - the main branch (`repo:<repo>:ref:refs/heads/main`), for plans on main
   - the GitHub Environment `infra-prod` (`repo:<repo>:environment:infra-prod`), for gated applies
@@ -97,7 +97,9 @@ The azurerm provider needs `ARM_SUBSCRIPTION_ID`, and bootstrap reads the tenant
 Create `infra/bootstrap/terraform.tfvars` (`*.tfvars` is gitignored):
 
 ```hcl
-github_repository = "rodmhgl/cloud_resume_challenge"
+github_repository    = "rodmhgl/cloud_resume_challenge"
+github_owner_id      = 1171339
+github_repository_id = 1501240282
 
 # Optional; defaults shown
 # prefix            = "crc"       # 2-8 lowercase letters or digits
@@ -107,7 +109,11 @@ github_repository = "rodmhgl/cloud_resume_challenge"
 # tags              = {}
 ```
 
-`github_repository` must match the repository exactly: it becomes the subject of the OIDC federated credentials.
+All three must match the repository exactly: together they form the subject of the OIDC federated credentials. To look up the IDs:
+
+```bash
+gh api repos/<owner>/<name> --jq '"github_owner_id      = \(.owner.id)\ngithub_repository_id = \(.id)"'
+```
 
 ### 3. Apply with local state
 
@@ -181,7 +187,7 @@ The main config reads its state from the storage account above, and needs `site_
 
 ### Changing or removing bootstrap
 
-- Rerun steps 3 and 5 after you change any variable. A new `prefix` or `github_repository` changes resource names and OIDC subjects.
+- Rerun steps 3 and 5 after you change any variable. A new `prefix`, `github_repository` or GitHub ID changes resource names and OIDC subjects.
 - The state storage account has `prevent_destroy`, so `terraform destroy` fails until you remove that lifecycle rule. That protection is deliberate: the account holds the state for every stack.
 
 ## License

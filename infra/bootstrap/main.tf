@@ -10,6 +10,11 @@ locals {
   github_issuer   = "https://token.actions.githubusercontent.com"
   github_audience = "api://AzureADTokenExchange"
 
+  # GitHub's immutable subject format: owner and repository names each carry
+  # their numeric ID, so a recycled name can't match this trust.
+  github_repo_parts     = split("/", var.github_repository)
+  github_subject_prefix = "repo:${local.github_repo_parts[0]}@${var.github_owner_id}/${local.github_repo_parts[1]}@${var.github_repository_id}"
+
   # Data-plane roles the infra identity may hand out, and nothing else. Used in
   # the ABAC condition on its Role Based Access Control Administrator assignment.
   assignable_role_ids = [
@@ -94,9 +99,9 @@ resource "azuread_service_principal" "infra" {
 # token subject; trust only those three.
 resource "azuread_application_federated_identity_credential" "infra" {
   for_each = {
-    pull-request = "repo:${var.github_repository}:pull_request"
-    main         = "repo:${var.github_repository}:ref:refs/heads/main"
-    environment  = "repo:${var.github_repository}:environment:${var.infra_environment}"
+    pull-request = "${local.github_subject_prefix}:pull_request"
+    main         = "${local.github_subject_prefix}:ref:refs/heads/main"
+    environment  = "${local.github_subject_prefix}:environment:${var.infra_environment}"
   }
 
   application_id = azuread_application.infra.id
@@ -165,5 +170,5 @@ resource "azuread_application_federated_identity_credential" "site" {
   display_name   = "github-environment"
   audiences      = [local.github_audience]
   issuer         = local.github_issuer
-  subject        = "repo:${var.github_repository}:environment:${var.site_environment}"
+  subject        = "${local.github_subject_prefix}:environment:${var.site_environment}"
 }
